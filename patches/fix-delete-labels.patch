@@ -1,0 +1,87 @@
+diff --git a/integrations/bouncer/src/tools/delete-batch-verification.ts b/integrations/bouncer/src/tools/delete-batch-verification.ts
+index 7d16f92d..521facf6 100644
+--- a/integrations/bouncer/src/tools/delete-batch-verification.ts
++++ b/integrations/bouncer/src/tools/delete-batch-verification.ts
+@@ -11,7 +11,7 @@ export let deleteBatchVerification = SlateTool.create(spec, {
+   instructions: [
+     'Download any results you need with get_batch_results before deleting the batch.'
+   ],
+-  tags: { readOnly: false }
++  tags: { destructive: true, readOnly: false }
+ })
+   .input(
+     z.object({
+diff --git a/integrations/bouncer/src/tools/delete-toxicity-job.ts b/integrations/bouncer/src/tools/delete-toxicity-job.ts
+index 2f5e305e..2fefa23f 100644
+--- a/integrations/bouncer/src/tools/delete-toxicity-job.ts
++++ b/integrations/bouncer/src/tools/delete-toxicity-job.ts
+@@ -11,7 +11,7 @@ export let deleteToxicityJob = SlateTool.create(spec, {
+   instructions: [
+     'Download any results you need with get_toxicity_results before deleting the job.'
+   ],
+-  tags: { readOnly: false }
++  tags: { destructive: true, readOnly: false }
+ })
+   .input(
+     z.object({
+diff --git a/integrations/firecrawl/src/tools/browser-sessions.ts b/integrations/firecrawl/src/tools/browser-sessions.ts
+index c33cd4c9..72788a8e 100644
+--- a/integrations/firecrawl/src/tools/browser-sessions.ts
++++ b/integrations/firecrawl/src/tools/browser-sessions.ts
+@@ -167,6 +167,7 @@ export let deleteBrowserSessionTool = SlateTool.create(spec, {
+   description: `Delete a Firecrawl browser sandbox session and release its resources.`,
+   instructions: ['Provide the sessionId to delete.'],
+   tags: {
++    destructive: true,
+     readOnly: false
+   }
+ })
+diff --git a/integrations/firecrawl/src/tools/monitors.ts b/integrations/firecrawl/src/tools/monitors.ts
+index 6869c5d8..7564bff1 100644
+--- a/integrations/firecrawl/src/tools/monitors.ts
++++ b/integrations/firecrawl/src/tools/monitors.ts
+@@ -199,6 +199,7 @@ export let deleteMonitorTool = SlateTool.create(spec, {
+   description: `Delete a Firecrawl monitor.`,
+   instructions: ['Provide the monitorId to delete.'],
+   tags: {
++    destructive: true,
+     readOnly: false
+   }
+ })
+diff --git a/integrations/oracle-fusion-cloud/src/tools/procurement/mutations.ts b/integrations/oracle-fusion-cloud/src/tools/procurement/mutations.ts
+index d30bbac5..52c153d3 100644
+--- a/integrations/oracle-fusion-cloud/src/tools/procurement/mutations.ts
++++ b/integrations/oracle-fusion-cloud/src/tools/procurement/mutations.ts
+@@ -717,7 +717,8 @@ export const deletePurchaseRequisition = SlateTool.create(spec, {
+     'Delete an original incomplete purchase requisition that has never been submitted or approved, after checking the current change indicator.',
+   instructions: [
+     'Read get_purchase_requisition to confirm the current state and provide its latest changeIndicator. Deletes the header and its draft lines. Submitted, approved, or unknown states are rejected. If the response is interrupted, get the same resource key to confirm whether deletion completed before retrying.'
+-  ]
++  ],
++  tags: { destructive: true }
+ })
+   .input(
+     z.object({
+@@ -767,7 +768,8 @@ export const deleteDraftPurchaseOrder = SlateTool.create(spec, {
+     'Delete an original incomplete purchase order after verifying it is uncanceled, is not a change order, and still has the expected Oracle change indicator.',
+   instructions: [
+     'Read get_draft_purchase_order immediately before deletion. Deletes the original incomplete order and its draft children. Unknown state or any change order is rejected. If the response is interrupted, read the same resource key to confirm whether deletion completed before retrying.'
+-  ]
++  ],
++  tags: { destructive: true }
+ })
+   .input(
+     z.object({
+diff --git a/integrations/recruitee/src/tools/delete-offer.ts b/integrations/recruitee/src/tools/delete-offer.ts
+index 8558034d..d22ed88d 100644
+--- a/integrations/recruitee/src/tools/delete-offer.ts
++++ b/integrations/recruitee/src/tools/delete-offer.ts
+@@ -7,7 +7,7 @@ export let deleteOffer = SlateTool.create(spec, {
+   key: 'delete_offer',
+   description:
+     'Delete an exact job offer or talent pool, then verify that its detail endpoint reports it absent. This does not guarantee erasure of candidate profiles, retained history, or audit records.',
+-  tags: { readOnly: false }
++  tags: { destructive: true, readOnly: false }
+ })
+   .input(z.object({ offerId: z.number().describe('Exact offer ID to delete') }))
+   .output(

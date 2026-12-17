@@ -1,0 +1,15 @@
+{
+  "name": "tool-label-check",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Checks that each Slates tool's readOnly/destructive tags match what its code does",
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "check": "node src/cli.ts",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": { "typescript": "5.8.2" },
+  "devDependencies": { "@types/node": "^24.0.0" }
+}

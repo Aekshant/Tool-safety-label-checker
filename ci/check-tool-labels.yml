@@ -1,0 +1,23 @@
+# Assumes this tool is vendored at scripts/tool-label-check in metorial/metorial, with a
+# baseline committed beside it (create it with --write-baseline).
+name: Check tool labels
+
+on:
+  pull_request:
+    paths: ['integrations/**', 'scripts/tool-label-check/**']
+
+jobs:
+  check-tool-labels:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+        working-directory: scripts/tool-label-check
+      - run: >
+          node scripts/tool-label-check/src/cli.ts --root .
+          --baseline scripts/tool-label-check/baseline.json
