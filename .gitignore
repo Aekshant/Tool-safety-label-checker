@@ -1,2 +1,19 @@
+# Dependencies
 node_modules/
+
+# Generated reports
 out/
+*.tsbuildinfo
+*.log
+
+# Local settings and secrets
+.env
+.env.*
+.claude/
+.vscode/
+.idea/
+.DS_Store
+
+# Private outreach material
+pitch.md
+demo/

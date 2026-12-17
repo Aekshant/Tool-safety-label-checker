@@ -16,7 +16,8 @@ export type Scan = {
 const EXCLUDED = /^super-booble-/;
 
 export function scan(root: string, only?: string[]): Scan {
-  let base = path.join(root, 'integrations');
+  // Imports resolve to absolute paths, so the files we index must be absolute too.
+  let base = path.resolve(root, 'integrations');
   if (!existsSync(base)) throw new Error(`No integrations/ folder in ${root}`);
   for (let name of only ?? []) {
     if (!existsSync(path.join(base, name))) throw new Error(`No integration called "${name}"`);

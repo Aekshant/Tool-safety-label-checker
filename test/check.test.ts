@@ -98,6 +98,18 @@ test('client made by a factory that returns functions', () => {
   assert.deepEqual(check(source, { 'src/lib/api.ts': api }), ['error:delete-not-destructive']);
 });
 
+test('a relative root gives the same findings as an absolute one', () => {
+  let source = tool('delete_job', 'tags: writeTags', 'await client.deleteJob(ctx.input.id)')
+    .replace("import { spec }", "import { writeTags } from '../lib/tags';\nimport { spec }");
+  let root = makeRepo({
+    'src/tools/t.ts': source,
+    'src/lib/tags.ts': 'export const writeTags = { readOnly: false };'
+  });
+  let absolute = scan(root).findings;
+  assert.equal(absolute[0]?.rule, 'delete-not-destructive');
+  assert.deepEqual(scan(path.relative(process.cwd(), root)).findings, absolute);
+});
+
 // 2. Correct labels must stay quiet.
 test('correct labels produce nothing', () => {
   assert.deepEqual(check(tool('delete_job', 'tags: { destructive: true }', 'await client.deleteJob(ctx.input.id)')), []);
